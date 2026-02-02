@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Feedback</title>
+    <style>
+		:root {
+			--bg: #0a0e1a;
+			--card: #2a3347;
+			--text: #e8edf5;
+			--muted: #9ca3af;
+			--input-bg: #1e2738;
+			--input-border: #3d4663;
+			--primary: #a78bfa;
+			--primary-hover: #8b5cf6;
+			--accent: #06b6d4;
+			--success-bg: #1e4036;
+			--success-text: #6ee7b7;
+			--success-border: #34d399;
+			--error-bg: #4a2432;
+			--error-text: #fca5a5;
+			--error-border: #f87171;
+		}
+
+        * {
+            box-sizing: border-box;
+        }
+
+		body {
+			margin: 0;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			background: radial-gradient(ellipse at top, #1a1f3a 0%, var(--bg) 40%, #050810 100%);
+			min-height: 100vh;
+			color: var(--text);
+			padding: 40px 16px;
+		}
+
+		.container {
+			max-width: 720px;
+			margin: 0 auto;
+			background: linear-gradient(145deg, #2d3750 0%, var(--card) 100%);
+			border: 1px solid rgba(167, 139, 250, 0.15);
+			border-radius: 20px;
+			padding: 36px;
+			box-shadow: 
+				0 24px 64px rgba(0, 0, 0, 0.6),
+				0 0 0 1px rgba(167, 139, 250, 0.1),
+				inset 0 1px 0 rgba(255, 255, 255, 0.05);
+		}
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p.subtitle {
+            margin: 0 0 32px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .alert.success {
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+        }
+
+        .alert.error {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid var(--error-border);
+        }
+
+        form {
+            display: grid;
+            gap: 24px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+		select,
+		textarea {
+			width: 100%;
+			padding: 12px 14px;
+			border: 1.5px solid var(--input-border);
+			border-radius: 12px;
+			font-size: 14px;
+			background: var(--input-bg);
+			color: var(--text);
+			font-family: inherit;
+			transition: all 0.2s ease;
+		}
+
+		select:focus,
+		textarea:focus {
+			outline: none;
+			border-color: var(--primary);
+			box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.15);
+			background: #222c42;
+		}
+
+		select:hover,
+		textarea:hover {
+			border-color: #505a7a;
+		}
+
+        textarea {
+            min-height: 160px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+		button {
+			background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+			color: #ffffff;
+			border: none;
+			border-radius: 12px;
+			padding: 12px 28px;
+			font-size: 14px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			box-shadow: 0 4px 16px rgba(167, 139, 250, 0.25);
+		}
+
+		button:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 24px rgba(167, 139, 250, 0.4);
+		}
+
+		button:active {
+			transform: translateY(0);
+		}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Monthly Feedback</h1>
+    <p class="subtitle">Submit your feedback for a specific month.</p>
+
+    <div th:if="${successMessage}" class="alert success">
+        <p th:text="${successMessage}"></p>
+    </div>
+    <div th:if="${errorMessage}" class="alert error">
+        <p th:text="${errorMessage}"></p>
+    </div>
+
+    <form th:action="@{/feedback}" th:object="${form}" method="post">
+        <div>
+            <label for="month">Month</label>
+            <select id="month" th:field="*{month}">
+                <option value="" disabled="disabled" th:selected="${form.month == null}">Select a month</option>
+                <option th:each="month : ${months}" th:value="${month}" th:text="${month}"></option>
+            </select>
+        </div>
+
+        <div>
+            <label for="feedback">Feedback</label>
+            <textarea id="feedback" th:field="*{feedback}"></textarea>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

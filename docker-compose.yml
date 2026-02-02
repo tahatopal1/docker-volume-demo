@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "9011:9011"
+    volumes:
+      - feedback-data:/app/feedbacks
+    environment:
+      - FEEDBACK_STORAGE_PATH=/app/feedbacks
+    container_name: dockervolumedemo
+
+volumes:
+  feedback-data:
+    driver: local
+
